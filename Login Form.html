@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+</head>
+<body>
+
+<form id="Login" novalidate>Login<br>
+    <label for="Username">Username:</label><br>
+    <input type="text" id="Username"><br>
+    <label for="Password">Password:</label><br>
+    <input type="password" id="Password"><br>
+    <button type="submit" id="Login">Login</button>
+    <p id="Errormsg" style="color: red;"></p>
+    <p id="Attempts">Attempts remaining: 3</p>
+</form>
+
+<script>
+    const validusername = "jhonsasis";
+    const validpassword = "12345";
+    const form = document.getElementById('Login');
+    const Username = document.getElementById('Username');
+    const Password = document.getElementById('Password');
+    const login = document.getElementById('Login');
+    const errormsg = document.getElementById('Errormsg');
+    const Attempts = document.getElementById('Attempts');
+
+    const maxAttempts = 3;
+    let failedAttempts = 0;
+    let hideTimer;
+
+    function hideMessages() {
+        errormsg.textContent = "";
+        Attempts.textContent = "";
+    }
+
+    function handleLogin(event) {
+        event.preventDefault();
+        clearTimeout(hideTimer);
+
+        const isValid = Username.value === validusername && Password.value === validpassword;
+        Username.value = "";
+        Password.value = "";
+
+        if (isValid) {
+            errormsg.style.color = "green";
+            errormsg.textContent = "Login successful!";
+            Attempts.textContent = "";
+            return;
+        }
+        failedAttempts++;
+        const remaining = maxAttempts - failedAttempts;
+
+        errormsg.style.color = "red";
+        errormsg.textContent = "Invalid credential";
+        Attempts.textContent = "Attempts remaining: " + remaining;
+
+        if (failedAttempts >= maxAttempts) {
+            login.disabled = true;
+            Username.disabled = true;
+            Password.disabled = true;
+            Attempts.textContent = "No attempts remaining. Login is disabled.";
+            errormsg.textContent = "Invalid credential";
+            hideTimer = setTimeout(() => { errormsg.textContent = ""; }, 1000);
+            return;
+        }
+        hideTimer = setTimeout(hideMessages, 1000);
+    }
+
+    form.addEventListener('submit', handleLogin);
+</script>
+    </script>
+</body>
+</html>
